@@ -738,11 +738,11 @@ def main():
                 if nf > best_nf:
                     best_nf = nf
                     torch.save(raw.state_dict(), out / "adapter_best.pt")
-                if args.unfreeze_ts:
-                    torch.save(pipe.model.state_dict(),
-                               out / "backbone_best.pt")
-                    print(f"BEST checkpoint saved at step {step} (fused {nf:.4f})",
-                          flush=True)
+                    if args.unfreeze_ts:
+                        torch.save(pipe.model.state_dict(),
+                                   out / "backbone_best.pt")
+                        print(f"BEST checkpoint saved at step {step} (fused {nf:.4f})",
+                              flush=True)
             barrier()
     if r0:
         best_p = out / "adapter_best.pt"
